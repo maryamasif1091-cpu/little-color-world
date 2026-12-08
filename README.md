@@ -1,8 +1,7 @@
 # Little Color World
 
-### Interactive Online Coloring Website for Kids
-
 Little Color World is a fun, creative, and interactive online coloring website designed for children. It allows kids to explore different coloring categories, select their favorite pictures, and bring them to life using digital coloring tools.
+
 
 
 
@@ -19,7 +18,8 @@ Little Color World is a fun, creative, and interactive online coloring website d
 - **Automatic Artwork Evaluation:** Evaluate completed artwork based on coloring performance.
 - **My Gallery:** Save and view completed artwork.
 
----
+
+
 
 
 ##  Technologies Used
@@ -36,7 +36,10 @@ Little Color World is a fun, creative, and interactive online coloring website d
 | LocalStorage | Saving artwork and user progress |
 | Vite | Development environment and build tool |
 
----
+
+
+
+
 
 ##  Getting Started
 
@@ -74,7 +77,10 @@ Open the local URL displayed in your terminal, usually:
 http://localhost:5173/
 ```
 
----
+
+
+
+
 ##  Project Structure
 
 ```text
@@ -109,12 +115,16 @@ little-color-world/
 └── README.md
 ```
 
----
+
+
+
 
 ##  Deployment Link
 
 
----
+
+
+
 
 ##  Project Objectives
 
@@ -124,7 +134,11 @@ little-color-world/
 - Offer multiple coloring categories and drawing tools.
 - Motivate children through automatic artwork evaluation and feedback.
 
----
+
+
+
+
+
 
 ##  Future Enhancements
 - Additional brushes and drawing effects.
@@ -132,7 +146,9 @@ little-color-world/
 - More personalized feedback.
 - Cloud-based artwork storage.
 
----
+
+
+
 
 
 
