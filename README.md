@@ -1,10 +1,9 @@
-# 🎨 Little Color World
+# Little Color World
 
 ### Interactive Online Coloring Website for Kids
 
 Little Color World is a fun, creative, and interactive online coloring website designed for children. It allows kids to explore different coloring categories, select their favorite pictures, and bring them to life using digital coloring tools.
 
-The website provides two coloring methods: **Click-to-Fill Coloring** and **Freehand Brush Coloring**. After completing their artwork, users can submit it for automatic evaluation and receive a score, star rating, and personalized feedback through an interactive popup.
 
 ---
 
@@ -14,29 +13,14 @@ The website provides two coloring methods: **Click-to-Fill Coloring** and **Free
 - **Multiple Coloring Pages:** Browse and select different black-and-white illustrations.
 - **Click-to-Fill Coloring:** Fill individual sections of illustrations with selected colors.
 - **Freehand Brush Coloring:** Draw and color freely using a digital brush.
-- **Color Palette:** Choose from multiple colors and custom color options.
 - **Brush Size Adjustment:** Customize brush size for detailed coloring.
-- **Eraser Tool:** Remove unwanted brush strokes.
 - **Undo and Redo:** Reverse or restore coloring actions.
 - **Reset Artwork:** Clear the artwork and start again.
 - **Automatic Artwork Evaluation:** Evaluate completed artwork based on coloring performance.
-- **Interactive Evaluation Popup:** Display scores, star ratings, performance messages, and improvement suggestions.
 - **My Gallery:** Save and view completed artwork.
-- **Responsive Design:** Access the website on desktops, tablets, and mobile devices.
 
 ---
 
-##  Coloring Categories
-
-| Category | Description |
-|---|---|
-| 🐱 Animals | Cats, dogs, lions, elephants, rabbits, birds, and butterflies |
-| 🌳 Nature | Flowers, trees, gardens, mountains, rainbows, and forests |
-| 🧸 Kids | Cartoon characters, toys, teddy bears, dolls, and vehicles |
-| 🍓 Fruits | Apples, bananas, strawberries, grapes, oranges, and watermelons |
-| 🍕 Food | Pizza, burgers, ice cream, cupcakes, donuts, and cakes |
-
----
 
 ##  Technologies Used
 
@@ -54,7 +38,7 @@ The website provides two coloring methods: **Click-to-Fill Coloring** and **Free
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 Follow these steps to run the project locally.
 
@@ -127,7 +111,7 @@ little-color-world/
 
 ---
 
-## 🌐 Deployment Link
+##  Deployment Link
 
 
 ---
@@ -152,8 +136,3 @@ little-color-world/
 
 
 
-**Project:** Little Color World
-
----
-
-### 💖 Enjoy Coloring and Keep Creating!
