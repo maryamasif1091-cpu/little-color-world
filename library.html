@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Coloring Books · Little Color World</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    /* Set light/dark theme before the page paints, and keep the page hidden
+       until the stylesheet is ready (prevents the unstyled "flash"). */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('lcw_theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-bs-theme', t);
+      setTimeout(function () { document.body && document.body.classList.add('is-ready'); }, 2500);
+    })();
+  </script>
+  <style>
+    html { background: #fbf7ff; }
+    html[data-theme="dark"] { background: #151126; }
+    body { opacity: 0; }
+  </style>
+</head>
+<body class="page-library">
+  <div id="app-nav"></div>
+
+  <main class="container pb-5">
+    <header class="page-hero">
+      <h1 data-reveal>Coloring <span class="rainbow-text">Books</span></h1>
+      <p data-reveal>Pick a picture and start coloring</p>
+      <div class="input-group search-big" data-reveal>
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input id="searchInput" type="search" class="form-control" placeholder="Search pictures" aria-label="Search pictures">
+      </div>
+    </header>
+
+    <nav id="categoryTabs" class="category-tabs" aria-label="Coloring books"></nav>
+
+    <div id="pageGrid" class="row g-4"></div>
+    <p id="emptyMsg" class="empty-msg" hidden></p>
+  </main>
+
+  <div id="selectBar" class="select-bar" hidden>
+    <img id="selectThumb" src="" alt="">
+    <div class="flex-grow-1 overflow-hidden"><small>Selected</small><b id="selectTitle"></b></div>
+    <a id="startBtn" class="btn btn-main" href="#">Start Coloring</a>
+  </div>
+
+  <div id="app-footer"></div>
+  <script type="module" src="/src/js/pages/library.js"></script>
+</body>
+</html>

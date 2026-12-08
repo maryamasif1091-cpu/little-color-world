@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>My Gallery · Little Color World</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    /* Set light/dark theme before the page paints, and keep the page hidden
+       until the stylesheet is ready (prevents the unstyled "flash"). */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('lcw_theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-bs-theme', t);
+      setTimeout(function () { document.body && document.body.classList.add('is-ready'); }, 2500);
+    })();
+  </script>
+  <style>
+    html { background: #fbf7ff; }
+    html[data-theme="dark"] { background: #151126; }
+    body { opacity: 0; }
+  </style>
+</head>
+<body class="page-gallery">
+  <div id="app-nav"></div>
+
+  <main class="container pb-5">
+    <header class="page-hero">
+      <h1 data-reveal><i class="bi bi-images"></i> My <span class="rainbow-text">Gallery</span></h1>
+      <p data-reveal>All the pictures you colored and saved</p>
+    </header>
+
+    <div class="filter-pills" role="group" aria-label="Filter artworks">
+      <button class="btn btn-soft active" data-filter="all">All Artworks</button>
+      <button class="btn btn-soft" data-filter="fav">Favorites</button>
+    </div>
+
+    <div id="artGrid" class="row g-4"></div>
+    <div id="artEmpty" class="empty-msg" hidden>
+      <p class="mb-3">No artworks yet. Color a picture and save it to your gallery.</p>
+      <a class="btn btn-main" href="library.html">Start Coloring</a>
+    </div>
+
+    <section class="fav-section">
+      <h2 class="section-title">My Favorite Coloring Pages</h2>
+      <div id="favPages" class="row g-3"></div>
+      <p id="favEmpty" class="empty-msg" hidden>Tap the heart on a picture in Coloring Books to keep it here.</p>
+    </section>
+
+    <p class="storage-note">Storage used: <span id="storageUsed"></span> KB of about 5,000 KB</p>
+  </main>
+
+  <div id="app-footer"></div>
+  <script type="module" src="/src/js/pages/gallery.js"></script>
+</body>
+</html>

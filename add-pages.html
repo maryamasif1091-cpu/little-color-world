@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Add Your Own Pages · Little Color World</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    /* Set light/dark theme before the page paints, and keep the page hidden
+       until the stylesheet is ready (prevents the unstyled "flash"). */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('lcw_theme'); } catch (e) {}
+      if (t !== 'dark' && t !== 'light') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-bs-theme', t);
+      setTimeout(function () { document.body && document.body.classList.add('is-ready'); }, 2500);
+    })();
+  </script>
+  <style>
+    html { background: #fbf7ff; }
+    html[data-theme="dark"] { background: #151126; }
+    body { opacity: 0; }
+  </style>
+</head>
+<body class="page-add">
+  <div id="app-nav"></div>
+
+  <main class="container pb-5">
+    <header class="page-hero">
+      <h1 data-reveal>Add Your Own <span class="rainbow-text">Pages</span></h1>
+      <p data-reveal>Find a picture on a coloring website and color it here</p>
+    </header>
+
+    <section class="panel add-step" data-reveal>
+      <h2><span class="step-no">1</span> Find a page</h2>
+      <div class="input-group site-search">
+        <span class="input-group-text"><i class="bi bi-search"></i></span>
+        <input id="siteQuery" class="form-control" placeholder="What do you want to color?" aria-label="What do you want to color?">
+      </div>
+      <div id="siteCards" class="row g-3"></div>
+      <p class="hint-line">Found one? <b>Right-click the picture &rarr; Copy image</b>, then come back and press <b>Ctrl + V</b>.</p>
+    </section>
+
+    <section class="panel add-step" data-reveal>
+      <h2><span class="step-no">2</span> Bring it here</h2>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <label id="dropZone" class="drop-zone" for="fileInput">
+            <i class="bi bi-cloud-arrow-up"></i>
+            <b>Paste, drop or upload a picture</b>
+            <span>PNG, JPG, WEBP or SVG</span>
+            <input id="fileInput" type="file" accept="image/*" hidden>
+          </label>
+          <button id="pasteBtn" class="btn btn-soft w-100 mt-3">Paste Copied Image</button>
+        </div>
+        <div class="col-lg-6">
+          <div class="field-block">
+            <label class="form-label" for="urlInput">Picture link</label>
+            <div class="input-group">
+              <input id="urlInput" type="url" class="form-control" placeholder="https://...">
+              <button id="urlBtn" class="btn btn-main">Load</button>
+            </div>
+          </div>
+          <div class="field-block">
+            <label class="form-label" for="wikiQuery">Live search (Wikimedia Commons)</label>
+            <div class="input-group">
+              <input id="wikiQuery" class="form-control" placeholder="lion, flower, car">
+              <button id="wikiBtn" class="btn btn-main">Search</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="wikiResults" class="row g-2 mt-3"></div>
+    </section>
+
+    <section id="previewStep" class="panel add-step" hidden>
+      <h2><span class="step-no">3</span> Save it</h2>
+      <div class="row g-4 align-items-start">
+        <div class="col-md-6">
+          <div class="preview-pair">
+            <figure><img id="originalImg" alt="Original picture"><figcaption>Original</figcaption></figure>
+            <figure><img id="lineArtImg" alt="Coloring page preview"><figcaption>Coloring page</figcaption></figure>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="threshold">Line darkness</label>
+          <input id="threshold" type="range" class="form-range mb-2" min="60" max="240" value="170">
+          <div class="form-check form-switch mb-3">
+            <input class="form-check-input" type="checkbox" id="thicken" checked>
+            <label class="form-check-label" for="thicken">Thicker lines</label>
+          </div>
+          <label class="form-label" for="pageTitleInput">Page name</label>
+          <input id="pageTitleInput" class="form-control mb-3" maxlength="40" placeholder="My Dinosaur">
+          <label class="form-label" for="pageCategoryInput">Coloring book</label>
+          <select id="pageCategoryInput" class="form-select mb-4"></select>
+          <button id="savePageBtn" class="btn btn-main btn-lg w-100">Add to My Coloring Books</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel add-step" data-reveal>
+      <h2>Your added pages</h2>
+      <div id="addedList" class="row g-3"></div>
+      <p id="addedEmpty" class="empty-msg" hidden>No added pages yet.</p>
+    </section>
+
+    <p class="note-small">Pages from other websites belong to their owners. Use them for personal coloring only.</p>
+  </main>
+
+  <div id="app-footer"></div>
+  <script type="module" src="/src/js/pages/addPages.js"></script>
+</body>
+</html>
